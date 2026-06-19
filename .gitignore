@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Findings / results / run artifacts
+results/*
+!results/.gitkeep
+data/*
+!data/.gitkeep
+gemini_handoff.md
+gemini_status.txt
+wp_creds_brute.txt
+wp_targets.txt
+wp_targets_def.txt
+gurunanakschoolbhilai.com_live.txt
+gurunanakschoolbhilai.com_subs.txt
+js_files.txt
+cookies.txt
+
+# OS metadata
+.DS_Store
+Thumbs.db
