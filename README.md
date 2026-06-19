@@ -36,26 +36,81 @@ Omni-Bot Pro is an agentic, modular Discord bot designed to assist security team
 
 ## 🚀 Setup & Installation
 
-### Prerequisites
-Ensure the target server has Python 3.11+, Git, and your specific assessment binaries (`subfinder`, `katana`, `dnsx`, `nmap`, `sqlmap`, `commix`) installed and accessible.
+Omni-Bot Pro relies on a combination of Python libraries, system utilities, Go-based binaries, and cloned repositories. Follow these steps to set up the entire environment.
 
-### Step 1: Clone & Configure
+### 📋 Prerequisites & System Utilities
+First, install the necessary core packages and compilers. On Debian/Ubuntu-based systems, run:
 ```bash
-git clone https://github.com/your-username/omnibot.git
-cd omnibot
+sudo apt-get update
+sudo apt-get install -y nmap dnsutils netcat-openbsd curl git zip python3-pip python3-venv golang-go
 ```
 
-### Step 2: Virtual Environment Setup
-Create a Python virtual environment and install the required dependencies:
+### 🐹 Go-based Security Tools
+Set up your Go environment variables (add these to your `~/.bashrc` or `~/.zshrc`):
 ```bash
+export GOPATH=$HOME/go
+export PATH=$PATH:/usr/local/go/bin:$GOPATH/bin
+```
+Then install the Go security binaries:
+```bash
+# Project Discovery tools
+go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+go install -v github.com/projectdiscovery/dnsx/cmd/dnsx@latest
+go install -v github.com/projectdiscovery/katana/cmd/katana@latest
+go install -v github.com/projectdiscovery/httpx/cmd/httpx@latest
+go install -v github.com/projectdiscovery/naabu/v2/cmd/naabu@latest
+
+# Subdomain, archive and takeover utilities
+go install github.com/tomnomnom/assetfinder@latest
+go install github.com/tomnomnom/anew@latest
+go install github.com/tomnomnom/waybackurls@latest
+go install github.com/lc/gau/v2/cmd/gau@latest
+go install github.com/LukaSikic/subzy@latest
+```
+
+### 🐍 Python Virtual Environment & pip Tools
+Clone the repository and set up a Python virtual environment to host the bot and Python-based assessment packages:
+```bash
+# Clone and navigate to the project
+git clone https://github.com/anshk011/cafe-hunter.git
+cd cafe-hunter
+
+# Create and activate virtual environment
 python3 -m venv venv
 source venv/bin/activate
+
+# Install bot dependencies
 pip install -r requirements.txt
-# Install Commix direct from source inside the virtual environment
+
+# Install python-based scanning/exploitation command line tools inside the venv
+pip install sqlmap
 pip install git+https://github.com/commixproject/commix.git
+pip install git+https://github.com/devanshbatham/ParamSpider.git
 ```
 
-### Step 3: Configure Environment Variables
+### 📂 Third-Party Repositories & Binary Tools
+Install third-party repositories and external binary tools used by the bot:
+
+#### 1. XSStrike (XSS Suite)
+```bash
+mkdir -p ~/tools
+git clone https://github.com/s0md3v/XSStrike.git ~/tools/XSStrike
+pip install -r ~/tools/XSStrike/requirements.txt
+```
+
+#### 2. cloud_enum (Multi-Cloud OSINT)
+```bash
+git clone https://github.com/initstring/cloud_enum.git ~/tools/cloud_enum
+pip install -r ~/tools/cloud_enum/requirements.txt
+```
+
+#### 3. TruffleHog (Secret Scanner)
+Install the TruffleHog binary:
+```bash
+curl -sSfL https://raw.githubusercontent.com/trufflesecurity/trufflehog/main/scripts/install.sh | sh -s -- -b /usr/local/bin
+```
+
+### 🔑 Step 3: Configure Environment Variables
 Create a `.env` file in the root of the project:
 ```env
 DISCORD_TOKEN=your_discord_bot_token_here
@@ -63,13 +118,14 @@ GUILD_ID=your_target_discord_guild_id
 SHODAN_API_KEY=your_shodan_key_here
 ```
 
-### Step 4: Run the Bot
-To run the bot as a background service, configure standard daemon utilities or run systemd:
+### 🤖 Step 4: Run the Bot
+Make sure your virtual environment is active, then run:
 ```bash
-systemctl restart omnibot
+python3 bot.py
 ```
 
 ---
 
 ## ⚖️ Legal Disclaimer
 Usage of Omni-Bot Pro for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state, and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this utility.
+

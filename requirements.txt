@@ -1,2 +1,4 @@
 google-generativeai
 websockets
+discord.py
+python-dotenv
