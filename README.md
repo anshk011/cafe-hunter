@@ -72,7 +72,7 @@ go install github.com/LukaSikic/subzy@latest
 Clone the repository and set up a Python virtual environment to host the bot and Python-based assessment packages:
 ```bash
 # Clone and navigate to the project
-git clone https://github.com/anshk011/cafe-hunter.git
+git clone https://github.com/anshk025/cafe-hunter.git
 cd cafe-hunter
 
 # Create and activate virtual environment
